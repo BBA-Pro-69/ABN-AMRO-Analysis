@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esker vs Billit - ABN AMRO Analysis | FLUXYM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --esker-cyan: #00BCD4;
+            --esker-blue: #0066cc;
+            --esker-dark: #003d7a;
+            --esker-purple: #5B47D6;
+            --esker-pink: #E91E63;
+            --esker-orange: #FF9800;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-900: #111827;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--gray-900);
+            background: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        /* === STICKY NAVIGATION AVEC EFFET TRANSPARENT → BLANC === */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: transparent;
+            backdrop-filter: none;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid transparent;
+        }
+        
+        .nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: -1px;
+            transition: all 0.4s ease;
+            z-index: 1001;
+            position: relative;
+        }
+        
+        .nav.scrolled .nav-logo {
+            background: linear-gradient(135deg, var(--esker-cyan), var(--esker-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* === MENU HAMBURGER (Mobile) === */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 22px;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+        }
+        
+        .nav-hamburger span {
+            width: 100%;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav.scrolled .nav-hamburger span {
+            background: var(--esker-blue);
+        }
+        
+        /* Animation hamburger → X */
+        .nav-hamburger.active span:nth-child(1) {
+            transform: translateY(9.5px) rotate(45deg);
+        }
+        
+        .nav-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .nav-hamburger.active span:nth-child(3) {
+            transform: translateY(-9.5px) rotate(-45deg);
+        }
+        
+        /* Menu mobile overlay */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav.scrolled .nav-links a {
+            color: var(--gray-900);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav.scrolled .nav-links a::after {
+            background: linear-gradient(90deg, var(--esker-cyan), var(--esker-blue));
+        }
+        
+        .nav-links a:hover {
+            color: white;
+        }
+        
+        .nav.scrolled .nav-links a:hover {
+            color: var(--esker-blue);
+        }
+        
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+        
+        .nav-cta {
+			padding: 10px 24px !important;
+			background: rgba(255, 255, 255, 0.2) !important;
+			color: white !important;
+			border-radius: 50px;
+			font-weight: 700;
+			border: 2px solid rgba(255, 255, 255, 0.3);
+			backdrop-filter: blur(10px);
+			transition: all 0.3s ease;
+			white-space: nowrap; /* ✅ FIX : Empêche cassure ligne */
+		}
+        
+        .nav.scrolled .nav-cta {
+            background: linear-gradient(135deg, var(--esker-cyan), var(--esker-blue)) !important;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+        }
+        
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.3) !important;
+        }
+        
+        .nav.scrolled .nav-cta:hover {
+            box-shadow: 0 6px 25px rgba(0, 188, 212, 0.4);
+        }
+        
+        .nav-cta::after {
+            display: none;
+        }
+        
+        /* === HERO SECTION === */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--esker-dark) 0%, var(--esker-blue) 50%, var(--esker-cyan) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 188, 212, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(91, 71, 214, 0.3) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+        
+        .hero-title {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+        
+        .hero-vs {
+            font-size: 48px;
+            font-weight: 300;
+            margin: 20px 0;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            margin-top: 25px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.5s backwards;
+        }
+        
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 50px auto 0;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+        
+        .hero-meta-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .hero-meta-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-meta-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        
+        .hero-meta-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+        
+        .hero-cta {
+            margin-top: 50px;
+            animation: fadeInUp 1s ease 0.7s backwards;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 16px 40px;
+            background: white;
+            color: var(--esker-blue);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 188, 212, 0.2);
+            transition: width 0.6s ease, height 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 32px;
+            opacity: 0.7;
+        }
+        
+        /* === SECTION CONTAINER === */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, rgba(0, 188, 212, 0.1), rgba(0, 102, 204, 0.1));
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--esker-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--esker-dark), var(--esker-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* === VS COMPARISON === */
+        .vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .vs-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+        
+        .vs-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .vs-card.billit {
+            border-top: 6px solid #ff6b35;
+        }
+        
+        .vs-card.billit:hover {
+            border-color: #ff6b35;
+        }
+        
+        .vs-card.esker {
+            border-top: 6px solid var(--esker-cyan);
+        }
+        
+        .vs-card.esker:hover {
+            border-color: var(--esker-cyan);
+        }
+        
+        .vs-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 900;
+            color: #ddd;
+            position: relative;
+        }
+        
+        .vs-divider::before,
+        .vs-divider::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(180deg, transparent, #ddd, transparent);
+        }
+        
+        .vs-divider::before {
+            top: -80px;
+        }
+        
+        .vs-divider::after {
+            bottom: -80px;
+        }
+        
+        .vs-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .billit .vs-logo {
+            background: linear-gradient(135deg, #ff8c5f, #ff6b35);
+        }
+        
+        .esker .vs-logo {
+            background: linear-gradient(135deg, var(--esker-cyan), var(--esker-blue));
+        }
+        
+        .vs-card:hover .vs-logo {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .vs-name {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .vs-tagline {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .vs-section-title {
+            font-size: 13px;
+            font-weight: 800;
+            margin: 25px 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .vs-section-title.strengths {
+            color: #10b981;
+        }
+        
+        .vs-section-title.limitations {
+            color: #ef4444;
+        }
+        
+        .vs-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .vs-list li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: all 0.2s ease;
+        }
+        
+        .vs-list li:hover {
+            padding-left: 35px;
+        }
+        
+        .vs-list.strengths li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+        
+        .vs-list.limitations li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+        }
+        
+        /* === METRICS BARS === */
+        .metrics-grid {
+            display: grid;
+            gap: 35px;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+        }
+        
+        .metric-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .metric-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--esker-cyan), var(--esker-blue));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+            font-weight: 900;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+        }
+        
+        .metric-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--esker-dark);
+        }
+        
+        .metric-row {
+            margin-bottom: 20px;
+        }
+        
+        .metric-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .metric-label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .metric-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--esker-blue);
+        }
+        
+        .metric-bar-container {
+            position: relative;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        
+        .metric-bar-fill {
+            height: 100%;
+            border-radius: 50px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .metric-bar-fill.billit {
+            background: linear-gradient(90deg, #ff8c5f, #ff6b35);
+        }
+        
+        .metric-bar-fill.esker {
+            background: linear-gradient(90deg, var(--esker-cyan), var(--esker-blue));
+        }
+        
+        /* === BIG NUMBERS === */
+        .big-numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .big-number-card {
+            background: linear-gradient(135deg, var(--esker-blue), var(--esker-cyan));
+            color: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .big-number-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transition: all 0.6s ease;
+        }
+        
+        .big-number-card:hover::before {
+            top: -60%;
+            right: -60%;
+        }
+        
+        .big-number-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(0, 102, 204, 0.4);
+        }
+        
+        .big-number-card:nth-child(2) {
+            background: linear-gradient(135deg, var(--esker-purple), var(--esker-pink));
+        }
+        
+        .big-number-card:nth-child(3) {
+            background: linear-gradient(135deg, var(--esker-pink), var(--esker-orange));
+        }
+        
+        .big-number-card:nth-child(4) {
+            background: linear-gradient(135deg, var(--esker-orange), #FFB800);
+        }
+        
+        .big-number-card:nth-child(5) {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .big-number-card:nth-child(6) {
+            background: linear-gradient(135deg, var(--esker-dark), var(--esker-blue));
+        }
+        
+        .big-number-value {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .big-number-label {
+            font-size: 15px;
+            line-height: 1.5;
+            opacity: 0.95;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* === DIFFERENTIATORS === */
+        .diff-grid {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .diff-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--esker-cyan);
+            transition: all 0.3s ease;
+        }
+        
+        .diff-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            transform: translateX(5px);
+            border-left-width: 8px;
+        }
+        
+        .diff-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .diff-number {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--esker-cyan), var(--esker-blue));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            margin-right: 15px;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .diff-card:hover .diff-number {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .diff-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-900);
+            line-height: 1.3;
+        }
+        
+        .diff-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .diff-side {
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .diff-side:hover {
+            transform: scale(1.02);
+        }
+        
+        .diff-side.billit {
+            background: linear-gradient(135deg, #fff5f0, #ffe8df);
+            border-left: 3px solid #ff6b35;
+        }
+        
+        .diff-side.esker {
+            background: linear-gradient(135deg, #e0f7ff, #ccf2ff);
+            border-left: 3px solid var(--esker-cyan);
+        }
+        
+        .diff-side-label {
+            font-weight: 800;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .diff-impact {
+            background: linear-gradient(135deg, var(--gray-50), #e5e7eb);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 3px solid var(--esker-purple);
+            transition: all 0.3s ease;
+        }
+        
+        .diff-impact:hover {
+            background: linear-gradient(135deg, #e5e7eb, var(--gray-100));
+        }
+        
+        .diff-impact-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--esker-purple);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .diff-impact-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* === CONCLUSION === */
+        .conclusion-box {
+            background: linear-gradient(135deg, var(--esker-dark), var(--esker-blue));
+            color: white;
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 50px rgba(0, 61, 122, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .conclusion-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 188, 212, 0.2) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .conclusion-main {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .conclusion-sub {
+            font-size: 18px;
+            line-height: 1.7;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .key-args-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .key-arg-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px 25px 25px 70px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--esker-cyan);
+        }
+        
+        .key-arg-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            border-left-width: 6px;
+        }
+        
+        .key-arg-card::before {
+            content: '✓';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--esker-cyan), var(--esker-blue));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+        }
+        
+        .key-arg-text {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* === CONTACT SECTION === */
+        .contact-section {
+            background: linear-gradient(135deg, var(--esker-cyan), var(--esker-blue), var(--esker-dark));
+            color: white;
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0, 188, 212, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .contact-title {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-name {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+        
+        .contact-role {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .contact-info {
+            font-size: 15px;
+            line-height: 2;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .contact-info a:hover {
+            opacity: 0.8;
+            padding-left: 5px;
+        }
+        
+        .contact-address {
+            text-align: center;
+            font-size: 15px;
+            opacity: 0.95;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* === FOOTER === */
+        .footer {
+            background: var(--esker-dark);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--esker-cyan), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+        
+        /* ================================================
+           === RESPONSIVE DESIGN - MOBILE & TABLET ===
+           ================================================ */
+        
+        @media (max-width: 1024px) {
+            /* Tablette */
+            .hero-title { font-size: 56px; }
+            .section-title { font-size: 38px; }
+            .vs-grid { 
+                grid-template-columns: 1fr; 
+                gap: 40px;
+            }
+            .vs-divider { display: none; }
+            .big-numbers-grid { grid-template-columns: repeat(2, 1fr); }
+            .diff-compare { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        
+		/* === RESPONSIVE TABLETTE (Taille intermédiaire) === */
+		@media (max-width: 1024px) and (min-width: 769px) {
+			.nav-cta {
+				padding: 8px 18px !important;
+				font-size: 13px;
+			}
+			
+			.nav-links {
+				gap: 20px;
+			}
+			
+			.nav-links a {
+				font-size: 13px;
+				padding: 6px 12px;
+			}
+		}
+		
+        @media (max-width: 768px) {
+            /* Mobile - Menu hamburger */
+            .nav-container {
+                padding: 0 20px;
+            }
+            
+            .nav-hamburger {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(0, 61, 122, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                padding: 60px 20px;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links a {
+                color: white !important;
+                font-size: 18px;
+                padding: 12px 20px;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-links a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+            }
+            
+            .nav-cta {
+                background: white !important;
+                color: var(--esker-blue) !important;
+                border: none !important;
+            }
+            
+            /* Hero mobile */
+            .hero {
+                min-height: 100svh;
+                padding: 100px 20px 60px;
+            }
+            
+            .hero-title { 
+                font-size: 42px; 
+                letter-spacing: -1px;
+            }
+            
+            .hero-vs { font-size: 32px; }
+            
+            .hero-subtitle { 
+                font-size: 18px;
+                line-height: 1.4;
+            }
+            
+            .hero-meta { 
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                max-width: 100%;
+            }
+            
+            .hero-meta-item {
+                padding: 15px;
+            }
+            
+            .hero-meta-label {
+                font-size: 10px;
+            }
+            
+            .hero-meta-value {
+                font-size: 14px;
+            }
+            
+            .btn-primary {
+                padding: 14px 30px;
+                font-size: 15px;
+            }
+            
+            /* Sections mobile */
+            .section { 
+                padding: 60px 20px;
+            }
+            
+            .section-title { 
+                font-size: 32px;
+                line-height: 1.2;
+            }
+            
+            .section-subtitle {
+                font-size: 16px;
+            }
+            
+            /* VS cards mobile */
+            .vs-card {
+                padding: 25px;
+            }
+            
+            .vs-logo {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+            
+            .vs-name {
+                font-size: 24px;
+            }
+            
+            .vs-list li {
+                font-size: 13px;
+                padding: 8px 0 8px 28px;
+            }
+            
+            /* Metrics mobile */
+            .metric-card {
+                padding: 25px 20px;
+            }
+            
+            .metric-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .metric-title {
+                font-size: 16px;
+            }
+            
+            .metric-label {
+                font-size: 13px;
+            }
+            
+            .metric-value {
+                font-size: 14px;
+            }
+            
+            /* Big numbers mobile */
+            .big-numbers-grid { 
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .big-number-card {
+                padding: 30px 20px;
+            }
+            
+            .big-number-value {
+                font-size: 44px;
+            }
+            
+            .big-number-label {
+                font-size: 14px;
+            }
+            
+            /* Differentiators mobile - FIX CRITIQUE */
+            .diff-card {
+                padding: 20px;
+                margin-bottom: 0;
+            }
+            
+            .diff-header {
+                flex-wrap: wrap;
+                margin-bottom: 15px;
+            }
+            
+            .diff-number {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+                margin-right: 12px;
+            }
+            
+            .diff-title {
+                font-size: 17px;
+                flex: 1;
+                min-width: calc(100% - 50px);
+            }
+            
+            .diff-compare {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .diff-side {
+                padding: 15px;
+                font-size: 13px;
+            }
+            
+            .diff-impact {
+                padding: 15px;
+                font-size: 13px;
+            }
+            
+            /* Conclusion mobile */
+            .conclusion-box {
+                padding: 30px 20px;
+            }
+            
+            .conclusion-main {
+                font-size: 22px;
+            }
+            
+            .conclusion-sub {
+                font-size: 15px;
+            }
+            
+            .key-arg-card {
+                padding: 20px 20px 20px 60px;
+            }
+            
+            .key-arg-card::before {
+                left: 15px;
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+            }
+            
+            .key-arg-text {
+                font-size: 14px;
+            }
+            
+            /* Contact mobile */
+            .contact-section {
+                padding: 40px 20px;
+                border-radius: 20px;
+            }
+            
+            .contact-title {
+                font-size: 28px;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .contact-card {
+                padding: 25px 20px;
+            }
+            
+            .contact-name {
+                font-size: 20px;
+            }
+            
+            .contact-info {
+                font-size: 14px;
+            }
+            
+            /* Footer mobile */
+            .footer {
+                padding: 30px 20px;
+                margin-top: 60px;
+            }
+            
+            .footer-logo {
+                font-size: 24px;
+            }
+            
+            .footer-text {
+                font-size: 13px;
+            }
+        }
+        
+        /* Small mobile (< 400px) */
+        @media (max-width: 400px) {
+            .hero-title { font-size: 36px; }
+            .section-title { font-size: 28px; }
+            .big-number-value { font-size: 36px; }
+            .nav-links { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- STICKY NAVIGATION AVEC HAMBURGER MOBILE -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <div class="nav-logo">FLUXYM × ESKER</div>
+            
+            <!-- Hamburger Menu (Mobile) -->
+            <div class="nav-hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <!-- Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#summary">Summary</a></li>
+                <li><a href="#comparison">Comparison</a></li>
+                <li><a href="#roi">ROI</a></li>
+                <li><a href="#differentiators">Differentiators</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+                <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">ABN AMRO Strategic Analysis</div>
+            <h1 class="hero-title">ESKER</h1>
+            <div class="hero-vs">VS</div>
+            <h1 class="hero-title">BILLIT</h1>
+            <p class="hero-subtitle">Competitive Analysis: S2P & O2C Automation Platform</p>
+            
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <div class="hero-meta-label">Country</div>
+                    <div class="hero-meta-value">Netherlands</div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="hero-meta-label">Sector</div>
+                    <div class="hero-meta-value">Banking</div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="hero-meta-label">Focus</div>
+                    <div class="hero-meta-value">S2P & O2C</div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="hero-meta-label">Date</div>
+                    <div class="hero-meta-value">March 2026</div>
+                </div>
+            </div>
+            
+            <div class="hero-cta">
+                <a href="#summary" class="btn-primary">
+                    <span>Explore Analysis →</span>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <section class="section" id="summary">
+        <div class="section-header">
+            <div class="section-badge">01 — Executive Summary</div>
+            <h2 class="section-title">Head-to-Head Overview</h2>
+            <p class="section-subtitle">Billit vs Esker positioning at a glance for ABN AMRO</p>
+        </div>
+        
+        <div class="vs-grid">
+            <div class="vs-card billit">
+                <div class="vs-logo">B</div>
+                <div class="vs-name">Billit</div>
+                <div class="vs-tagline">E-Invoicing Compliance Specialist</div>
+                
+                <div class="vs-section-title strengths">Strengths</div>
+                <ul class="vs-list strengths">
+                    <li>Benelux Peppol compliance (Belgium, Netherlands)</li>
+                    <li>Simple interface, fast onboarding for SMEs</li>
+                    <li>Accessible pricing model</li>
+                </ul>
+                
+                <div class="vs-section-title limitations">Critical Limitations</div>
+                <ul class="vs-list limitations">
+                    <li><strong>No AP/AR process management</strong></li>
+                    <li><strong>No workflow automation engine</strong></li>
+                    <li><strong>No native ERP integration</strong></li>
+                    <li><strong>No 3-way matching (PO+GR+Invoice)</strong></li>
+                    <li><strong>Limited international coverage (Benelux only)</strong></li>
+                    <li><strong>No adjacent modules</strong> (Procurement, Collections, Credit)</li>
+                    <li>Basic OCR without Machine Learning</li>
+                </ul>
+            </div>
+            
+            <div class="vs-divider">VS</div>
+            
+            <div class="vs-card esker">
+                <div class="vs-logo">E</div>
+                <div class="vs-name">Esker</div>
+                <div class="vs-tagline">S2P & O2C Automation Platform</div>
+                
+                <div class="vs-section-title strengths">Strengths</div>
+                <ul class="vs-list strengths">
+                    <li><strong>Complete S2P & O2C automation</strong> (14 integrated modules)</li>
+                    <li><strong>Synergy AI</strong> (OCR + ML + NLP + Agentic AI)</li>
+                    <li><strong>70+ native ERP connectors</strong> (SAP, Oracle, Dynamics, etc.)</li>
+                    <li><strong>Advanced workflows</strong> with business rules engine</li>
+                    <li><strong>80-95% touchless processing</strong> (invoices with PO)</li>
+                    <li><strong>60+ countries coverage</strong> (15 international subsidiaries)</li>
+                    <li><strong>Measurable ROI</strong> (~80% cost reduction per invoice)</li>
+                    <li>Real-time KPIs and customizable dashboards</li>
+                </ul>
+                
+                <div class="vs-section-title limitations">Considerations</div>
+                <ul class="vs-list limitations">
+                    <li>Higher initial investment (but ROI 12-18 months)</li>
+                    <li>Enterprise-grade platform (FLUXYM support included)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISUAL COMPARISON -->
+    <section class="section" id="comparison" style="background: var(--gray-50);">
+        <div class="section-header">
+            <div class="section-badge">02 — Visual Comparison</div>
+            <h2 class="section-title">Capability Metrics</h2>
+            <p class="section-subtitle">Key capabilities side-by-side comparison</p>
+        </div>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">1</div>
+                    <div class="metric-title">Functional Scope</div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-label-row">
+                        <span class="metric-label">Billit</span>
+                        <span class="metric-value">15%</span>
+                    </div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill billit" data-width="15"></div>
+                    </div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-label-row">
+                        <span class="metric-label">Esker</span>
+                        <span class="metric-value">100%</span>
+                    </div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill esker" data-width="100"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">2</div>
+                    <div class="metric-title">AI Automation Level</div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-label-row">
+                        <span class="metric-label">Billit</span>
+                        <span class="metric-value">20%</span>
+                    </div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill billit" data-width="20"></div>
+                    </div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-label-row">
+                        <span class="metric-label">Esker</span>
+                        <span class="metric-value">95%</span>
+                    </div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill esker" data-width="95"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">3</div>
+                    <div class="metric-title">International Coverage</div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-label-row">
+                        <span class="metric-label">Billit</span>
+                        <span class="metric-value">10%</span>
+                    </div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill billit" data-width="10"></div>
+                    </div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-label-row">
+                        <span class="metric-label">Esker</span>
+                        <span class="metric-value">100%</span>
+                    </div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill esker" data-width="100"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-icon">4</div>
+                    <div class="metric-title">ERP Integration Depth</div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-label-row">
+                        <span class="metric-label">Billit</span>
+                        <span class="metric-value">15%</span>
+                    </div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill billit" data-width="15"></div>
+                    </div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-label-row">
+                        <span class="metric-label">Esker</span>
+                        <span class="metric-value">100%</span>
+                    </div>
+                    <div class="metric-bar-container">
+                        <div class="metric-bar-fill esker" data-width="100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI METRICS -->
+    <section class="section" id="roi">
+        <div class="section-header">
+            <div class="section-badge">03 — ROI Metrics</div>
+            <h2 class="section-title">Measurable Impact</h2>
+            <p class="section-subtitle">Proven business outcomes with Esker</p>
+        </div>
+        
+        <div class="big-numbers-grid">
+            <div class="big-number-card">
+                <div class="big-number-value">~80%</div>
+                <div class="big-number-label">Invoice Processing<br>Cost Reduction</div>
+            </div>
+            <div class="big-number-card">
+                <div class="big-number-value">80-95%</div>
+                <div class="big-number-label">Touchless Processing Rate<br>(PO invoices)</div>
+            </div>
+            <div class="big-number-card">
+                <div class="big-number-value">50-70%</div>
+                <div class="big-number-label">Cycle Time<br>Reduction</div>
+            </div>
+            <div class="big-number-card">
+                <div class="big-number-value">15-30%</div>
+                <div class="big-number-label">DSO<br>Improvement</div>
+            </div>
+            <div class="big-number-card">
+                <div class="big-number-value">+30%</div>
+                <div class="big-number-label">Early Payment<br>Discounts Captured</div>
+            </div>
+            <div class="big-number-card">
+                <div class="big-number-value">12-18</div>
+                <div class="big-number-label">Months<br>to ROI</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFFERENTIATORS (LES 7 COMPLETS) -->
+    <section class="section" id="differentiators" style="background: var(--gray-50);">
+        <div class="section-header">
+            <div class="section-badge">04 — Strategic Differentiators</div>
+            <h2 class="section-title">7 Key Advantages</h2>
+            <p class="section-subtitle">Why Esker delivers transformational value for ABN AMRO</p>
+        </div>
+        
+        <div class="diff-grid">
+            <!-- Différenciateur 1 -->
+            <div class="diff-card">
+                <div class="diff-header">
+                    <div class="diff-number">1</div>
+                    <div class="diff-title">Process Management vs Transmission</div>
+                </div>
+                <div class="diff-compare">
+                    <div class="diff-side billit">
+                        <div class="diff-side-label">Billit:</div>
+                        Transmits invoices electronically (Peppol compliance).
+                    </div>
+                    <div class="diff-side esker">
+                        <div class="diff-side-label">Esker:</div>
+                        Automates entire S2P & O2C processes with workflows, business rules, multi-level approvals.
+                    </div>
+                </div>
+                <div class="diff-impact">
+                    <div class="diff-impact-label">Impact for ABN AMRO</div>
+                    <div class="diff-impact-text">An international bank needs complete process control (procurement, budgets, approvals, payments, treasury, collections), not just file transmission.</div>
+                </div>
+            </div>
+            
+            <!-- Différenciateur 2 -->
+            <div class="diff-card">
+                <div class="diff-header">
+                    <div class="diff-number">2</div>
+                    <div class="diff-title">Intelligent Automation vs Basic OCR</div>
+                </div>
+                <div class="diff-compare">
+                    <div class="diff-side billit">
+                        <div class="diff-side-label">Billit:</div>
+                        Basic OCR data extraction.
+                    </div>
+                    <div class="diff-side esker">
+                        <div class="diff-side-label">Esker:</div>
+                        Synergy AI (4 layers): First Time Recognition, Teaching models, Machine Learning, Shared neural network (GDPR-compliant).
+                    </div>
+                </div>
+                <div class="diff-impact">
+                    <div class="diff-impact-label">Impact for ABN AMRO</div>
+                    <div class="diff-impact-text">Self-learning AI drastically reduces FTE requirements and continuously improves automation rates. 80-95% invoices with PO processed touchless.</div>
+                </div>
+            </div>
+            
+            <!-- Différenciateur 3 -->
+            <div class="diff-card">
+                <div class="diff-header">
+                    <div class="diff-number">3</div>
+                    <div class="diff-title">Global Coverage vs Benelux Focus</div>
+                </div>
+                <div class="diff-compare">
+                    <div class="diff-side billit">
+                        <div class="diff-side-label">Billit:</div>
+                        Benelux compliance (Belgium, Netherlands).
+                    </div>
+                    <div class="diff-side esker">
+                        <div class="diff-side-label">Esker:</div>
+                        60+ countries, 15 international subsidiaries, Peppol certified, France PA certified, all formats supported.
+                    </div>
+                </div>
+                <div class="diff-impact">
+                    <div class="diff-impact-label">Impact for ABN AMRO</div>
+                    <div class="diff-impact-text">International bank with multi-country operations needs single solution covering all geographies, not multiple local solutions.</div>
+                </div>
+            </div>
+            
+            <!-- Différenciateur 4 -->
+            <div class="diff-card">
+                <div class="diff-header">
+                    <div class="diff-number">4</div>
+                    <div class="diff-title">Integrated Suite vs Point Solution</div>
+                </div>
+                <div class="diff-compare">
+                    <div class="diff-side billit">
+                        <div class="diff-side-label">Billit:</div>
+                        E-invoicing only. Requires other solutions for Procurement, Collections, Credit, Claims.
+                    </div>
+                    <div class="diff-side esker">
+                        <div class="diff-side-label">Esker:</div>
+                        14 integrated modules on single platform (Sourcing, Supplier Mgmt, Contracts, Procurement, AP, Expenses, Credit, Order Mgmt, Invoice Delivery, Cash App, Collections, Claims).
+                    </div>
+                </div>
+                <div class="diff-impact">
+                    <div class="diff-impact-label">Impact for ABN AMRO</div>
+                    <div class="diff-impact-text">Integrated platform eliminates complexity of multiple solutions (fragmented data, multiple licenses, multiple support vendors).</div>
+                </div>
+            </div>
+            
+            <!-- Différenciateur 5 -->
+            <div class="diff-card">
+                <div class="diff-header">
+                    <div class="diff-number">5</div>
+                    <div class="diff-title">Native ERP Integration vs File Import/Export</div>
+                </div>
+                <div class="diff-compare">
+                    <div class="diff-side billit">
+                        <div class="diff-side-label">Billit:</div>
+                        Manual file import/export (CSV, XML).
+                    </div>
+                    <div class="diff-side esker">
+                        <div class="diff-side-label">Esker:</div>
+                        70+ pre-built ERP connectors. Bidirectional real-time integration. 3-way matching (PO+GR+Invoice) with touchless posting.
+                    </div>
+                </div>
+                <div class="diff-impact">
+                    <div class="diff-impact-label">Impact for ABN AMRO</div>
+                    <div class="diff-impact-text">ABN AMRO likely uses SAP or Oracle. Esker's native real-time integration eliminates double entry, ensures data consistency, enables touchless processing.</div>
+                </div>
+            </div>
+            
+            <!-- Différenciateur 6 -->
+            <div class="diff-card">
+                <div class="diff-header">
+                    <div class="diff-number">6</div>
+                    <div class="diff-title">Business Intelligence vs Basic Reporting</div>
+                </div>
+                <div class="diff-compare">
+                    <div class="diff-side billit">
+                        <div class="diff-side-label">Billit:</div>
+                        Basic invoice reporting.
+                    </div>
+                    <div class="diff-side esker">
+                        <div class="diff-side-label">Esker:</div>
+                        Real-time dashboards (100% customizable). Automation, Financial, and Operational KPIs.
+                    </div>
+                </div>
+                <div class="diff-impact">
+                    <div class="diff-impact-label">Impact for ABN AMRO</div>
+                    <div class="diff-impact-text">Real-time KPIs enable process optimization (reduce DSO, capture discounts), measure performance, make data-driven decisions.</div>
+                </div>
+            </div>
+            
+            <!-- Différenciateur 7 -->
+            <div class="diff-card">
+                <div class="diff-header">
+                    <div class="diff-number">7</div>
+                    <div class="diff-title">Measurable ROI vs Compliance Only</div>
+                </div>
+                <div class="diff-compare">
+                    <div class="diff-side billit">
+                        <div class="diff-side-label">Billit:</div>
+                        ROI not documented (compliance only).
+                    </div>
+                    <div class="diff-side esker">
+                        <div class="diff-side-label">Esker:</div>
+                        ~80% cost reduction per invoice, 50-70% cycle time reduction, 15-30% DSO improvement, +30% discounts captured.
+                    </div>
+                </div>
+                <div class="diff-impact">
+                    <div class="diff-impact-label">Impact for ABN AMRO</div>
+                    <div class="diff-impact-text">Typical Esker ROI: 12-18 months. Beyond compliance, Esker delivers measurable operational and financial benefits across S2P and O2C cycles.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="section" id="conclusion">
+        <div class="section-header">
+            <div class="section-badge">06 — Strategic Recommendation</div>
+            <h2 class="section-title">The Bottom Line</h2>
+            <p class="section-subtitle">Why Esker is the strategic choice for ABN AMRO</p>
+        </div>
+        
+        <div class="conclusion-box">
+            <div class="conclusion-main">
+                Esker is NOT just an e-invoicing solution with more features.<br>
+                It is a PLATFORM for financial process transformation.
+            </div>
+            <div class="conclusion-sub">
+                Billit = Regulatory compliance (legal obligation)<br>
+                Esker = Regulatory compliance + Operational optimization + Measurable ROI
+            </div>
+        </div>
+        
+        <div class="key-args-grid">
+            <div class="key-arg-card">
+                <div class="key-arg-text"><strong>Process management is the real challenge</strong>, not simple electronic transmission. ABN AMRO needs complete control: commitments (budgets, approvals, contracts), Working Capital optimization (DSO, discounts, collections), credit risk management, workflow automation, and real-time KPI monitoring.</div>
+            </div>
+            <div class="key-arg-card">
+                <div class="key-arg-text"><strong>Native ERP integration eliminates double entry</strong> and enables touchless processing. 80-95% of invoices with PO processed automatically without human intervention vs manual entry with Billit.</div>
+            </div>
+            <div class="key-arg-card">
+                <div class="key-arg-text"><strong>Synergy AI continuously improves</strong> automation rates (no stagnation). Shared neural network learns across companies. Machine Learning improves via user corrections.</div>
+            </div>
+            <div class="key-arg-card">
+                <div class="key-arg-text"><strong>International coverage 60+ countries</strong> vs Benelux focus. ABN AMRO operates internationally and needs a single solution covering all geographies.</div>
+            </div>
+            <div class="key-arg-card">
+                <div class="key-arg-text"><strong>Integrated suite of 14 modules</strong> on single platform. Start with AP/ID then add modules as needed: Procurement, Collections, Cash Application, Credit Management.</div>
+            </div>
+            <div class="key-arg-card">
+                <div class="key-arg-text"><strong>Measurable ROI</strong>: ~80% invoice cost reduction, 50-70% cycle time reduction, 15-30% DSO improvement, +30% discounts captured. Typical ROI: 12-18 months.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+        <div class="contact-section">
+            <div class="contact-title">Let's Talk About Your Project</div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-name">Bruno BARTOLI</div>
+                    <div class="contact-role">Pre-Sales Engineer</div>
+                    <div class="contact-info">
+                        <div>📞 <a href="tel:+33784108270">+33 7 84 10 82 70</a></div>
+                        <div>✉️ <a href="mailto:bbartoli@fluxym.com">bbartoli@fluxym.com</a></div>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-name">Christophe RIVAYRAN</div>
+                    <div class="contact-role">Development Director</div>
+                    <div class="contact-info">
+                        <div>📞 <a href="tel:+33686167883">+33 6 86 16 78 83</a></div>
+                        <div>✉️ <a href="mailto:crivayran@fluxym.com">crivayran@fluxym.com</a></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-address">
+                🏢 FLUXYM | 3 rue de la Faisanderie, 75116 Paris, France<br>
+                🌐 <a href="https://www.fluxym.com" target="_blank" style="color: white;">www.fluxym.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">FLUXYM</div>
+            <div class="footer-text">
+                Esker Official Certified Integrator<br>
+                © 2026 FLUXYM | Confidential Document | Prepared for ABN AMRO
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT ANIMATIONS + HAMBURGER -->
+    <script>
+        // === HAMBURGER MENU MOBILE ===
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const nav = document.getElementById('nav');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Fermer menu au clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // === STICKY NAV ON SCROLL ===
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // === SMOOTH SCROLL ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // === INTERSECTION OBSERVER (fade-in) ===
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // === ANIMATED METRIC BARS ===
+        const metricObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.metric-bar-fill');
+                    bars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 200);
+                    });
+                    metricObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.metric-card').forEach(card => {
+            metricObserver.observe(card);
+        });
+    </script>
+</body>
+</html>
